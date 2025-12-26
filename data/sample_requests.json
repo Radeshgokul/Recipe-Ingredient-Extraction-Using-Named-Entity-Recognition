@@ -1,0 +1,135 @@
+{
+  "sample_requests": [
+    {
+      "description": "Simple recipe with two ingredients",
+      "request": {
+        "recipe": "Add 2 cups of sugar and 1 liter of milk"
+      },
+      "expected_response": {
+        "ingredients": [
+          {
+            "name": "sugar",
+            "quantity": "2",
+            "unit": "cups"
+          },
+          {
+            "name": "milk",
+            "quantity": "1",
+            "unit": "liter"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Recipe with multiple ingredients and quantities",
+      "request": {
+        "recipe": "Mix 500 grams of flour with 3 eggs and add 1 teaspoon of salt"
+      },
+      "expected_response": {
+        "ingredients": [
+          {
+            "name": "flour",
+            "quantity": "500",
+            "unit": "grams"
+          },
+          {
+            "name": "eggs",
+            "quantity": "3",
+            "unit": ""
+          },
+          {
+            "name": "salt",
+            "quantity": "1",
+            "unit": "teaspoon"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Recipe with fractional quantities",
+      "request": {
+        "recipe": "Stir in 1/2 cup of chopped parsley and 3/4 cup of brown sugar"
+      },
+      "expected_response": {
+        "ingredients": [
+          {
+            "name": "parsley",
+            "quantity": "0.5",
+            "unit": "cup"
+          },
+          {
+            "name": "brown sugar",
+            "quantity": "0.75",
+            "unit": "cup"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Complex recipe with multiple ingredients",
+      "request": {
+        "recipe": "Combine 1 kilogram of potatoes with 2 tablespoons of salt, pour 500 milliliters of white wine, and add 1/4 cup of lemon juice"
+      },
+      "expected_response": {
+        "ingredients": [
+          {
+            "name": "potatoes",
+            "quantity": "1",
+            "unit": "kilogram"
+          },
+          {
+            "name": "salt",
+            "quantity": "2",
+            "unit": "tablespoons"
+          },
+          {
+            "name": "white wine",
+            "quantity": "500",
+            "unit": "milliliters"
+          },
+          {
+            "name": "lemon juice",
+            "quantity": "0.25",
+            "unit": "cup"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Recipe with decimal quantities",
+      "request": {
+        "recipe": "Add 1.5 cups of sugar with 2.5 tablespoons of baking powder"
+      },
+      "expected_response": {
+        "ingredients": [
+          {
+            "name": "sugar",
+            "quantity": "1.5",
+            "unit": "cups"
+          },
+          {
+            "name": "baking powder",
+            "quantity": "2.5",
+            "unit": "tablespoons"
+          }
+        ]
+      }
+    }
+  ],
+  "curl_examples": [
+    {
+      "description": "Basic extraction request",
+      "command": "curl -X POST http://localhost:5000/extract -H \"Content-Type: application/json\" -d '{\"recipe\": \"Add 2 cups of sugar and 1 liter of milk\"}'"
+    },
+    {
+      "description": "Health check",
+      "command": "curl http://localhost:5000/health"
+    },
+    {
+      "description": "Complex recipe extraction",
+      "command": "curl -X POST http://localhost:5000/extract -H \"Content-Type: application/json\" -d '{\"recipe\": \"Mix 500 grams of flour with 3 eggs and add 1 teaspoon of salt\"}'"
+    }
+  ]
+}
+
+

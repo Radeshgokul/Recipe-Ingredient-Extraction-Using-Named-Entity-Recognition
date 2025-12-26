@@ -1,0 +1,14 @@
+# Flask and API dependencies
+Flask==3.0.0
+flask-cors==4.0.0
+
+# spaCy and NLP dependencies
+spacy==3.7.2
+spacy-lookups-data==1.0.5
+
+# Additional utilities
+python-dotenv==1.0.0
+
+# Note: After installing requirements, download the base English model:
+# python -m spacy download en_core_web_sm
+
